@@ -3,7 +3,7 @@ This document will outline the details of the Slippi replay file (.slp). This fi
 
 Likely the first important thing to discuss about the file is "why?". Here are a few reasons:
 1. **Bootstrapping Development** - Many people are interested in working on Melee related projects. Unfortunately right now the barrier to entry is quite high. A prospective Melee hacker would likely have to learn assembly and figure out how to get the information they need out of the game. Being able to describe the contents of a Melee game in an easy to understand file can help to kick-start future Melee software infrastructure.
-2. **Common Language** - Having one file structure for games that are played on Dolphin or on console makes it possible for a healthy community to grow around it. It doesn't matter how the file is created or generated as long as the data exists in the same form any software designed to deal with that file will work.
+2. **Common Language** - Having one file structure for games that are played on Dolphin or on console makes it possible for a vibrant ecosystem to grow around it. It doesn't matter how the file is created or generated as long as the data exists in the same form any software designed to deal with that file will work.
 3. **Archiving** - It's amazing how much data about Melee games we've lost over the years. Data that has not been collected is non-recoverable. There will never be complex game stats calculated from Mango vs Armada at Genesis 1. Taking the game and converting it to file means that that game can always be replayed, regenerated, or reprocessed. As more software is developed, we can rest easy knowing that any game that has been stored can take advantage of the new advancements.
 4. **Sharing** - Capturing and uploading small replay files is much easier than doing the same with large files.
 
@@ -20,10 +20,25 @@ The .slp file has two core elements: raw and metadata.
 # The raw element
 The value for this element is an array of bytes that describe discrete events that were sent by the game to be written. These specific events will be broken down later. The data for the raw element is the largest part of the file and is truly what defines what happened during the game.
 
-The element is defined in optimized format, this is done such that the metadata element can be found and parsed much more easily irrespective of what size it is. The optimized format also enables the type definition to be dropped for each array value which greatly conserves space.
+The element is defined in optimized format, this is done such that the metadata element can be found and parsed much more easily irrespective of what size it is. The optimized format also enables the type definition to be dropped for each array value which greatly conserves space. You can find more information about optimized container formats in the UBJSON spec.
 
 The lead up to the data will look like the following: `[U][3][r][a][w][[][$][U][#][l][X][X][X][X]`
 
 Each value in brackets is one byte. The first 5 bytes describe the length and name of the key - in this case "raw". The remaining bytes describe the value. In this case the value is an array of type uint8 of length XXXX. The l specifies that the length of the array is described by a long (32-bit number).
 
 It is important to note that while the game is in progress and the data is being actively written, the length will be set to 0. This was done to make overwriting the size easier once all the data has been received.
+
+## Events
+As mentioned above, the data contained within the raw element describes specific events that describe what is going on in a Melee game. These events were added in via modding the game and this section will describe what those events are and how to parse the enormous byte array. I will refer to all the bytes in this byte array as the *byte stream*.
+
+Every event is defined by a one byte code followed by a payload. The following table lists all of the existing event types.
+
+| Event Type | Event Code | Description |
+| --- | :---: | --- |
+| Event Payloads | 0x35 | This event should be the very first event in the file. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream. |
+| Game Start | 0x36 | Contains any information relevant to how the game is set up. Also includes the version of the extraction code. |
+| Frame Update | 0x38 | Contains all the information captured for a single character in a single frame. Ice Climbers will have two of these per frame. |
+| Game End | 0x39 | Indicates the end of the game. |
+
+# The metadata element
+The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
