@@ -67,6 +67,46 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* can be 0-3 depending on the character port |
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
+| 0x13D | Random Seed | uint32 | The random seed before the game start |
+
+### Frame Update
+This event will occur exactly once per frame per character. The only exception to this is Ice Climbers. Nana gets her own frame update so for every Ice Climbers character there will be two updates per frame.
+
+| Offset | Name | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x38) The command byte for the frame update event |
+| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down |
+| 0x5 | Random Seed | uint32 | The random seed at this point |
+| 0x9 | Player Index | uint8 | Between 0 and 3. Port is index + 1 |
+| 0xA | Is Follower | bool | Value is 1 for Nana and 0 otherwise |
+| 0xB | Internal Character ID | uint8 | Internal character ID. Can only change throughout game for Zelda/Sheik. Check on first frame to determine if Zelda started as Sheik |
+| 0xC | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats |
+| 0xE | X Position | float | X position of character |
+| 0x12 | Y Position | float | Y position of character |
+| 0x16 | Facing Direction | float | -1 if facing left, +1 if facing right |
+| 0x1A | Joystick X | float | Processed analog value of X axis of joystick |
+| 0x1E | Joystick Y | float | Processed analog value of Y axis of joystick |
+| 0x22 | C-Stick X | float | Processed analog value of X axis of c-stick |
+| 0x26 | C-Stick Y | float | Processed analog value of Y axis of c-stick |
+| 0x2A | Trigger | float | Processed analog value of trigger |
+| 0x2E | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed |
+| 0x32 | Percent | float | Current damage percent |
+| 0x36 | Shield Size | float | Current size of shield |
+| 0x3A | Last Attack Landed | uint8 | ID of last attack that hit enemy |
+| 0x3B | Current Combo Count | uint8 | The combo count as defined by the game |
+| 0x3C | Last Hit By | uint8 | The player that last hit this player |
+| 0x3D | Stocks Remaining | uint8 | Number of stocks remaining |
+| 0x3E | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM |
+| 0x40 | Physical L Trigger | float | Physical analog value of L trigger. Useful for APM |
+| 0x44 | Physical R Trigger | float | Physical analog value of R trigger. Useful for APM |
+
+### Game End
+This event indicates the end of the game has occurred.
+
+| Offset | Name | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x39) The command byte for the game end event |
+| 0x1 | Game End Method | uint8 | 0 = inconclusive, 3 = conclusive |
 
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
