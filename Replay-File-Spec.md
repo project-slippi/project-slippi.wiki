@@ -35,10 +35,28 @@ Every event is defined by a one byte code followed by a payload. The following t
 
 | Event Type | Event Code | Description |
 | --- | :---: | --- |
-| Event Payloads | 0x35 | This event should be the very first event in the file. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream. |
+| Event Payloads | 0x35 | This event will be the very first event in the byte stream. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream. |
 | Game Start | 0x36 | Contains any information relevant to how the game is set up. Also includes the version of the extraction code. |
 | Frame Update | 0x38 | Contains all the information captured for a single character in a single frame. Ice Climbers will have two of these per frame. |
 | Game End | 0x39 | Indicates the end of the game. |
+
+### Endianness
+As per the UBJSON spec, all integer types are written in **big-endian** format. And by a happy coincidence, all integers in the game data byte stream are also written in big-endian format.
+
+This means that whether you are looking at the length of the byte stream as described in the previous section or if you are looking at what stage was selected for the game, the byte order is consistent.
+
+### Event Payloads
+This event should be the very first event in the byte stream. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream.
+
+| Offset | Name | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x35) The command byte for the event payloads event |
+| 0x1 | Payload Size | uint8 | The length of the payload for the event payloads event (this payload) |
+| 0x2 + 0x3i | Other Command Byte | uint8 | A command byte that may be encountered in the byte stream |
+| 0x3 + 0x3i | Other Command Payload Size | uint16 | The size of the payload for the command |
+
+### Game Start
+This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out and not all of it is yet documented.
 
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
