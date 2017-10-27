@@ -45,6 +45,11 @@ As per the UBJSON spec, all integer types are written in **big-endian** format. 
 
 This means that whether you are looking at the length of the byte stream as described in the previous section or if you are looking at what stage was selected for the game, the byte order is consistent.
 
+### Backwards Compatibility
+In order to maintain backwards compatibility it is important that if any new fields are added to a payload that they be **added to the end**. Because the payload sizes are provided up-front, a new parser reading an old replay file will still be able to parse the file correctly under the condition that fields have not changed position. The new parser must be able to handle the case where "new" fields are not present in the "old" file.
+
+Adding new events should work similarly. An old parser reading a new file will simply ignore new fields and new events. A new parser reading an old file will understand that new events and fields are not present and continue without them.
+
 ### Event Payloads
 This event should be the very first event in the byte stream. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream.
 
