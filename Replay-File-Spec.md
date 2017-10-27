@@ -52,11 +52,21 @@ This event should be the very first event in the byte stream. It enumerates all 
 | --- | --- | --- | --- |
 | 0x0 | Command Byte | uint8 | (0x35) The command byte for the event payloads event |
 | 0x1 | Payload Size | uint8 | The length of the payload for the event payloads event (this payload) |
-| 0x2 + 0x3i | Other Command Byte | uint8 | A command byte that may be encountered in the byte stream |
-| 0x3 + 0x3i | Other Command Payload Size | uint16 | The size of the payload for the command |
+| 0x2 + 0x3*i* | Other Command Byte | uint8 | A command byte that may be encountered in the byte stream. *i* is dependent on the payload size, the rest of the payload is all command/size pairs |
+| 0x3 + 0x3*i* | Other Command Payload Size | uint16 | The size of the payload for the command |
 
 ### Game Start
-This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out and not all of it is yet documented.
+This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out and not all of it is yet understood/documented.
+
+| Offset | Name | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event |
+| 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` |
+| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game |
+| 0x13 | Stage | uint16 | Stage ID |
+| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* can be 0-3 depending on the character port |
+| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
+| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
 
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
