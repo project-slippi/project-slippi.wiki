@@ -50,6 +50,12 @@ In order to maintain backwards compatibility it is important that if any new fie
 
 Adding new events should work similarly. An old parser reading a new file will simply ignore new fields and new events. A new parser reading an old file will understand that new events and fields are not present and continue without them.
 
+### Melee IDs
+Some of the values in the event payloads are IDs internal to the game. Luckily for us Dan Salvato and other contributors have documented these pretty extensively in a Google sheet.
+
+[Character IDs](https://docs.google.com/spreadsheets/d/1JX2w-r2fuvWuNgGb6D3Cs4wHQKLFegZe2jhbBuIhCG8/edit#gid=20)
+[Action State IDs](https://docs.google.com/spreadsheets/d/1JX2w-r2fuvWuNgGb6D3Cs4wHQKLFegZe2jhbBuIhCG8/edit#gid=20)
+
 ### Event Payloads
 This event should be the very first event in the byte stream. It enumerates all possible events and their respective payload sizes that may be encountered in the byte stream.
 
