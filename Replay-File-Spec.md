@@ -67,7 +67,7 @@ This event should be the very first event in the byte stream. It enumerates all 
 | 0x3 + 0x3*i* | Other Command Payload Size | uint16 | The size of the payload for the command |
 
 ### Game Start
-This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out and not all of it is yet understood/documented.
+This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out in the `Game Info Block` but not all of it is understood/documented.
 
 | Offset | Name | Type | Description |
 | --- | --- | --- | --- |
