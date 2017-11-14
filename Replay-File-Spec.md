@@ -74,6 +74,7 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event |
 | 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` |
 | 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game |
+| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise
 | 0x13 | Stage | uint16 | Stage ID |
 | 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* can be 0-3 depending on the character port |
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
