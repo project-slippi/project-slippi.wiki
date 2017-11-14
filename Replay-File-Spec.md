@@ -8,7 +8,7 @@ Likely the first important thing to discuss about the file is "why?". Here are a
 4. **Sharing** - Capturing and uploading small replay files is much easier than doing the same with large files.
 
 # UBJSON
-The overall structure of the file conforms to the UBJSON spec (http://ubjson.org/).
+The overall structure of the file conforms to the [UBJSON spec](http://ubjson.org/){:target="_blank"}.
 
 UBJSON was chosen for a few reasons:
 1. It should be very easy to understand as it greatly resembles JSON
