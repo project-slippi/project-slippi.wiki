@@ -79,7 +79,7 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* can be 0-3 depending on the character port |
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
-| 0x6E + 0x24*i* | Team ID | uint8 | Team character is on. Value is irrelevant if `is teams` if false. 0 = red, 1 = blue, 2 = green |
+| 0x6E + 0x24*i* | Team ID | uint8 | Team character is on. Value only relevant if `is teams` if true. 0 = red, 1 = blue, 2 = green |
 | 0x13D | Random Seed | uint32 | The random seed before the game start |
 
 ### Frame Update
