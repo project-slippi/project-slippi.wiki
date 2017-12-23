@@ -77,7 +77,7 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game |
 | 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise
 | 0x13 | Stage | uint16 | Stage ID |
-| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* can be 0-3 depending on the character port |
+| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. |
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
 | 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green |
