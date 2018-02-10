@@ -79,6 +79,7 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x13 | Stage | uint16 | Stage ID |
 | 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. |
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
+| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with |
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
 | 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green |
 | 0x13D | Random Seed | uint32 | The random seed before the game start |
