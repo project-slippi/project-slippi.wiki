@@ -70,74 +70,75 @@ This event should be the very first event in the byte stream. It enumerates all 
 ### Game Start
 This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out in the `Game Info Block` but not all of it is understood/documented.
 
-| Offset | Name | Type | Description | Added |
+| Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event |
-| 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` |
-| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game |
+| 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event | 0.1.0.0
+| 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` | 0.1.0.0
+| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game | 0.1.0.0
 | 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise
-| 0x13 | Stage | uint16 | Stage ID |
-| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. |
-| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty |
-| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with |
-| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
-| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green |
-| 0x13D | Random Seed | uint32 | The random seed before the game start |
+| 0x13 | Stage | uint16 | Stage ID | 0.1.0.0
+| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. | 0.1.0.0
+| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty | 0.1.0.0
+| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with | 0.1.0.0
+| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character | 0.1.0.0
+| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0.0
+| 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0.0
 | 0x141 + 0x8*i* | UCF Toggle | float | One of the UCF toggles for a player. *i* is 0-3 depending on the character port. | 1.0.0.0
 | 0x145 + 0x8*i* | UCF Toggle | float | One of the UCF toggles for a player. *i* is 0-3 depending on the character port. | 1.0.0.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
 
-| Offset | Name | Type | Description |
-| --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x37) The command byte for the pre-frame update event |
-| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down |
-| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 |
-| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise |
-| 0x7 | Random Seed | uint32 | The random seed at this point |
-| 0xB | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats |
-| 0xD | X Position | float | X position of character |
-| 0x11 | Y Position | float | Y position of character |
-| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right |
-| 0x19 | Joystick X | float | Processed analog value of X axis of joystick |
-| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick |
-| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick |
-| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick |
-| 0x29 | Trigger | float | Processed analog value of trigger |
-| 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed |
-| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM |
-| 0x33 | Physical L Trigger | float | Physical analog value of L trigger. Useful for APM |
-| 0x37 | Physical R Trigger | float | Physical analog value of R trigger. Useful for APM |
+| Offset | Name | Type | Description | Added
+| --- | --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x37) The command byte for the pre-frame update event | 0.1.0.0
+| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0.0
+| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0.0
+| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0.0
+| 0x7 | Random Seed | uint32 | The random seed at this point | 0.1.0.0
+| 0xB | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0.0
+| 0xD | X Position | float | X position of character | 0.1.0.0
+| 0x11 | Y Position | float | Y position of character | 0.1.0.0
+| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0.0
+| 0x19 | Joystick X | float | Processed analog value of X axis of joystick | 0.1.0.0
+| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick | 0.1.0.0
+| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick | 0.1.0.0
+| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick | 0.1.0.0
+| 0x29 | Trigger | float | Processed analog value of trigger | 0.1.0.0
+| 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed | 0.1.0.0
+| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM | 0.1.0.0
+| 0x33 | Physical L Trigger | float | Physical analog value of L trigger. Useful for APM | 0.1.0.0
+| 0x37 | Physical R Trigger | float | Physical analog value of R trigger. Useful for APM | 0.1.0.0
 
 ### Post-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information for **making decisions about game states**, such as computing stats. Information is collected at the end of the Collision detection which is the last consideration of the game engine.
 
-| Offset | Name | Type | Description |
-| --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x38) The command byte for the post-frame update event |
-| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down |
-| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 |
-| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise |
-| 0x7 | Internal Character ID | uint8 | Internal character ID. Can only change throughout game for Zelda/Sheik. Check on first frame to determine if Zelda started as Sheik |
-| 0x8 | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats |
-| 0xA | X Position | float | X position of character |
-| 0xE | Y Position | float | Y position of character |
-| 0x12 | Facing Direction | float | -1 if facing left, +1 if facing right |
-| 0x16 | Percent | float | Current damage percent |
-| 0x1A | Shield Size | float | Current size of shield |
-| 0x1E | Last Attack Landed | uint8 | ID of last attack that hit enemy |
-| 0x1F | Current Combo Count | uint8 | The combo count as defined by the game |
-| 0x20 | Last Hit By | uint8 | The player that last hit this player |
-| 0x21 | Stocks Remaining | uint8 | Number of stocks remaining |
+| Offset | Name | Type | Description | Added
+| --- | --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x38) The command byte for the post-frame update event | 0.1.0.0
+| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0.0
+| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0.0
+| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0.0
+| 0x7 | Internal Character ID | uint8 | Internal character ID. Can only change throughout game for Zelda/Sheik. Check on first frame to determine if Zelda started as Sheik | 0.1.0.0
+| 0x8 | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0.0
+| 0xA | X Position | float | X position of character | 0.1.0.0
+| 0xE | Y Position | float | Y position of character | 0.1.0.0
+| 0x12 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0.0
+| 0x16 | Percent | float | Current damage percent | 0.1.0.0
+| 0x1A | Shield Size | float | Current size of shield | 0.1.0.0
+| 0x1E | Last Attack Landed | uint8 | ID of last attack that hit enemy | 0.1.0.0
+| 0x1F | Current Combo Count | uint8 | The combo count as defined by the game | 0.1.0.0
+| 0x20 | Last Hit By | uint8 | The player that last hit this player | 0.1.0.0
+| 0x21 | Stocks Remaining | uint8 | Number of stocks remaining | 0.1.0.0
+| 0x22 | Action State Frame Counter | float | Number of frames action state has been active. Can have a fractional component for certain actions | 0.2.0.0
 
 ### Game End
 This event indicates the end of the game has occurred.
 
-| Offset | Name | Type | Description |
-| --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x39) The command byte for the game end event |
-| 0x1 | Game End Method | uint8 | 0 = inconclusive, 3 = conclusive |
+| Offset | Name | Type | Description | Added
+| --- | --- | --- | --- | --- |
+| 0x0 | Command Byte | uint8 | (0x39) The command byte for the game end event | 0.1.0.0
+| 0x1 | Game End Method | uint8 | 0 = inconclusive, 3 = conclusive | 0.1.0.0
 
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
