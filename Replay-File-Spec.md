@@ -70,8 +70,8 @@ This event should be the very first event in the byte stream. It enumerates all 
 ### Game Start
 This is data that will be transferred as the game is starting. It includes all the information required to initialize the game such as the game mode, settings, characters selected, stage selected. The entire block that contains all of this data is written out in the `Game Info Block` but not all of it is understood/documented.
 
-| Offset | Name | Type | Description |
-| --- | --- | --- | --- |
+| Offset | Name | Type | Description | Added |
+| --- | --- | --- | --- | --- |
 | 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event |
 | 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` |
 | 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game |
@@ -83,6 +83,8 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character |
 | 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green |
 | 0x13D | Random Seed | uint32 | The random seed before the game start |
+| 0x141 + 0x8*i* | UCF Toggle | float | One of the UCF toggles for a player. *i* is 0-3 depending on the character port. | 1.0.0.0
+| 0x145 + 0x8*i* | UCF Toggle | float | One of the UCF toggles for a player. *i* is 0-3 depending on the character port. | 1.0.0.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
