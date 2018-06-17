@@ -141,4 +141,11 @@ This event indicates the end of the game has occurred.
 | 0x1 | Game End Method | uint8 | 0 = inconclusive, 3 = conclusive | 0.1.0.0
 
 # The metadata element
-The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee.
+The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee. Unlike all the other data defined in this doc, which was basically stored as a binary stream, the data in the metadata element is pure UBJSON.
+
+Name | Type | Description
+| --- | --- | --- |
+| startAt | string| Timestamp of when the game started
+| lastFrame | int32 | The frame number of the last frame of the game. Used to show game duration without parsing entire replay
+| players | object | Metadata for the individual players
+| playedOn | string | What platform was this game played on? Values include dolphin and console
