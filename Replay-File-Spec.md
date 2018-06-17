@@ -143,7 +143,7 @@ This event indicates the end of the game has occurred.
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee. Unlike all the other data defined in this doc, which was basically stored as a binary stream, the data in the metadata element is pure UBJSON.
 
-Name | Type | Description
+Key | Type | Description
 | --- | --- | --- |
 | startAt | string| Timestamp of when the game started
 | lastFrame | int32 | The frame number of the last frame of the game. Used to show game duration without parsing entire replay
