@@ -63,7 +63,7 @@ This event should be the very first event in the byte stream. It enumerates all 
 | Offset | Name | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | Command Byte | uint8 | (0x35) The command byte for the event payloads event |
-| 0x1 | Payload Size | uint8 | The length of the payload for the event payloads event (this payload) |
+| 0x1 | Payload Size | uint8 | The size in bytes of the payload for the event payloads event (this payload), including this byte. In other words, this will have the value `3n+1`, where `n` is the number of commands to follow. |
 | 0x2 + 0x3*i* | Other Command Byte | uint8 | A command byte that may be encountered in the byte stream. *i* is dependent on the payload size, the rest of the payload is all command/size pairs |
 | 0x3 + 0x3*i* | Other Command Payload Size | uint16 | The size of the payload for the command |
 
