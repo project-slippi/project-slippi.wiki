@@ -99,16 +99,16 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0xB | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0.0
 | 0xD | X Position | float | X position of character | 0.1.0.0
 | 0x11 | Y Position | float | Y position of character | 0.1.0.0
-| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0.0
-| 0x19 | Joystick X | float | Processed analog value of X axis of joystick | 0.1.0.0
-| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick | 0.1.0.0
-| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick | 0.1.0.0
-| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick | 0.1.0.0
-| 0x29 | Trigger | float | Processed analog value of trigger | 0.1.0.0
+| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right (range: [-1, 1]) | 0.1.0.0
+| 0x19 | Joystick X | float | Processed analog value of X axis of joystick (range: [-1, 1]) | 0.1.0.0
+| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick (range: [-1, 1]) | 0.1.0.0
+| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick (range: [-1, 1]) | 0.1.0.0
+| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick (range: [-1, 1]) | 0.1.0.0
+| 0x29 | Trigger | float | Processed analog value of trigger (range: [0, 1]) | 0.1.0.0
 | 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed | 0.1.0.0
 | 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM | 0.1.0.0
-| 0x33 | Physical L Trigger | float | Physical analog value of L trigger. Useful for APM | 0.1.0.0
-| 0x37 | Physical R Trigger | float | Physical analog value of R trigger. Useful for APM | 0.1.0.0
+| 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0.0
+| 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0.0
 
 ### Post-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information for **making decisions about game states**, such as computing stats. Information is collected at the end of the Collision detection which is the last consideration of the game engine.
@@ -125,7 +125,7 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0xE | Y Position | float | Y position of character | 0.1.0.0
 | 0x12 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0.0
 | 0x16 | Percent | float | Current damage percent | 0.1.0.0
-| 0x1A | Shield Size | float | Current size of shield | 0.1.0.0
+| 0x1A | Shield Size | float | Current size of shield (range: [0, 60]) | 0.1.0.0
 | 0x1E | Last Attack Landed | uint8 | ID of last attack that hit enemy | 0.1.0.0
 | 0x1F | Current Combo Count | uint8 | The combo count as defined by the game | 0.1.0.0
 | 0x20 | Last Hit By | uint8 | The player that last hit this player | 0.1.0.0
