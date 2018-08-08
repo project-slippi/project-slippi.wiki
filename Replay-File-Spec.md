@@ -109,6 +109,7 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM | 0.1.0.0
 | 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0.0
 | 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0.0
+| 0x41 | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0.0
 
 ### Post-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information for **making decisions about game states**, such as computing stats. Information is collected at the end of the Collision detection which is the last consideration of the game engine.
