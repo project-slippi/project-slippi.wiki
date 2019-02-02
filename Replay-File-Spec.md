@@ -83,8 +83,8 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x68 + 0x24*i* | Character Color | uint8 | Color of the character | 0.1.0.0
 | 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0.0
 | 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0.0
-| 0x141 + 0x8*i* | UCF Dashback | uint32 | UCF dashback toggle (0=off, 1=on). *i* is 0-3 depending on the character port. | 1.0.0.0
-| 0x145 + 0x8*i* | UCF Shield Drop | uint32 | UCF shield drop toggle (0=off, 1=on). *i* is 0-3 depending on the character port. | 1.0.0.0
+| 0x141 + 0x8*i* | Dashback Fix | uint32 | Controller fix dashback option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
+| 0x145 + 0x8*i* | Shield Drop Fix | uint32 | Controller fix shield drop option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
