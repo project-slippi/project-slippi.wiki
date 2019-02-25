@@ -106,7 +106,7 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick (range: [-1, 1]) | 0.1.0.0
 | 0x29 | Trigger | float | Processed analog value of trigger (range: [0, 1]) | 0.1.0.0
 | 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed | 0.1.0.0
-| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM | 0.1.0.0
+| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM. Mapping is xxxS YXBA xLRZ UDRL | 0.1.0.0
 | 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0.0
 | 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0.0
 | 0x41 | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0.0
