@@ -75,7 +75,7 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event | 0.1.0.0
 | 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` | 0.1.0.0
 | 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game | 0.1.0.0
-| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise
+| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise | 0.1.0.0
 | 0x13 | Stage | uint16 | Stage ID | 0.1.0.0
 | 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. | 0.1.0.0
 | 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty | 0.1.0.0
@@ -85,6 +85,8 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0.0
 | 0x141 + 0x8*i* | Dashback Fix | uint32 | Controller fix dashback option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
 | 0x145 + 0x8*i* | Shield Drop Fix | uint32 | Controller fix shield drop option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
+| 0x161 + 0x10*i* | Nametag | uint16[8] | Nametags used by the players. *i* is 0-3 depending on the character port. | 1.3.0.0
+| 0x1A1 | PAL | bool | Value is 1 is PAL is enabled, 0 otherwise | 1.5.0.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
@@ -109,7 +111,8 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM. Mapping is xxxS YXBA xLRZ UDRL | 0.1.0.0
 | 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0.0
 | 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0.0
-| 0x41 | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0.0
+| 0x3B | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0.0
+| 0x3C | Percent | float | Percent | Current damage percent | 1.4.0.0
 
 ### Post-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information for **making decisions about game states**, such as computing stats. Information is collected at the end of the Collision detection which is the last consideration of the game engine.
