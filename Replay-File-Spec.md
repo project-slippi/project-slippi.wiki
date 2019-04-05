@@ -72,77 +72,89 @@ This is data that will be transferred as the game is starting. It includes all t
 
 | Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event | 0.1.0.0
-| 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.revision` | 0.1.0.0
-| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game | 0.1.0.0
-| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise | 0.1.0.0
-| 0x13 | Stage | uint16 | Stage ID | 0.1.0.0
-| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. | 0.1.0.0
-| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty | 0.1.0.0
-| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with | 0.1.0.0
-| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character | 0.1.0.0
-| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0.0
-| 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0.0
-| 0x141 + 0x8*i* | Dashback Fix | uint32 | Controller fix dashback option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
-| 0x145 + 0x8*i* | Shield Drop Fix | uint32 | Controller fix shield drop option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0.0
-| 0x161 + 0x10*i* | Nametag | uint16[8] | Nametags used by the players. *i* is 0-3 depending on the character port. | 1.3.0.0
-| 0x1A1 | PAL | bool | Value is 1 is PAL is enabled, 0 otherwise | 1.5.0.0
+| 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event | 0.1.0
+| 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.unused` | 0.1.0
+| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game | 0.1.0
+| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise | 0.1.0
+| 0x13 | Stage | uint16 | Stage ID | 0.1.0
+| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. | 0.1.0
+| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty | 0.1.0
+| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with | 0.1.0
+| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character | 0.1.0
+| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0
+| 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0
+| 0x141 + 0x8*i* | Dashback Fix | uint32 | Controller fix dashback option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0
+| 0x145 + 0x8*i* | Shield Drop Fix | uint32 | Controller fix shield drop option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0
+| 0x161 + 0x10*i* | Nametag | uint16[8] | Nametags used by the players. *i* is 0-3 depending on the character port. | 1.3.0
+| 0x1A1 | PAL | bool | Value is 1 if PAL is enabled, 0 otherwise | 1.5.0
+| 0x1A2 | Frozen PS | bool | Value is 1 if frozen stadium is enabled, 0 otherwise | 2.0.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
 
 | Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x37) The command byte for the pre-frame update event | 0.1.0.0
-| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0.0
-| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0.0
-| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0.0
-| 0x7 | Random Seed | uint32 | The random seed at this point | 0.1.0.0
-| 0xB | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0.0
-| 0xD | X Position | float | X position of character | 0.1.0.0
-| 0x11 | Y Position | float | Y position of character | 0.1.0.0
-| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right (range: [-1, 1]) | 0.1.0.0
-| 0x19 | Joystick X | float | Processed analog value of X axis of joystick (range: [-1, 1]) | 0.1.0.0
-| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick (range: [-1, 1]) | 0.1.0.0
-| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick (range: [-1, 1]) | 0.1.0.0
-| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick (range: [-1, 1]) | 0.1.0.0
-| 0x29 | Trigger | float | Processed analog value of trigger (range: [0, 1]) | 0.1.0.0
-| 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed | 0.1.0.0
-| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM. Mapping is xxxS YXBA xLRZ UDRL | 0.1.0.0
-| 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0.0
-| 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0.0
-| 0x3B | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0.0
-| 0x3C | Percent | float | Percent | Current damage percent | 1.4.0.0
+| 0x0 | Command Byte | uint8 | (0x37) The command byte for the pre-frame update event | 0.1.0
+| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0
+| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0
+| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0
+| 0x7 | Random Seed | uint32 | The random seed at this point | 0.1.0
+| 0xB | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0
+| 0xD | X Position | float | X position of character | 0.1.0
+| 0x11 | Y Position | float | Y position of character | 0.1.0
+| 0x15 | Facing Direction | float | -1 if facing left, +1 if facing right (range: [-1, 1]) | 0.1.0
+| 0x19 | Joystick X | float | Processed analog value of X axis of joystick (range: [-1, 1]) | 0.1.0
+| 0x1D | Joystick Y | float | Processed analog value of Y axis of joystick (range: [-1, 1]) | 0.1.0
+| 0x21 | C-Stick X | float | Processed analog value of X axis of c-stick (range: [-1, 1]) | 0.1.0
+| 0x25 | C-Stick Y | float | Processed analog value of Y axis of c-stick (range: [-1, 1]) | 0.1.0
+| 0x29 | Trigger | float | Processed analog value of trigger (range: [0, 1]) | 0.1.0
+| 0x2D | Buttons | uint32 | Processed buttons. Look at bits set to see processed buttons pressed | 0.1.0
+| 0x31 | Physical Buttons | uint16 | Use bits set to determine physical buttons pressed. Useful for APM. Mapping is xxxS YXBA xLRZ UDRL | 0.1.0
+| 0x33 | Physical L Trigger | float | Physical analog value of L trigger (range: [0, 1]). Useful for APM | 0.1.0
+| 0x37 | Physical R Trigger | float | Physical analog value of R trigger (range: [0, 1]). Useful for APM | 0.1.0
+| 0x3B | X analog for UCF | uint8 | Raw x analog controller input. Used by UCF dashback code | 1.2.0
+| 0x3C | Percent | float | Current damage percent | 1.4.0
 
 ### Post-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information for **making decisions about game states**, such as computing stats. Information is collected at the end of the Collision detection which is the last consideration of the game engine.
 
 | Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x38) The command byte for the post-frame update event | 0.1.0.0
-| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0.0
-| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0.0
-| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0.0
-| 0x7 | Internal Character ID | uint8 | Internal character ID. Can only change throughout game for Zelda/Sheik. Check on first frame to determine if Zelda started as Sheik | 0.1.0.0
-| 0x8 | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0.0
-| 0xA | X Position | float | X position of character | 0.1.0.0
-| 0xE | Y Position | float | Y position of character | 0.1.0.0
-| 0x12 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0.0
-| 0x16 | Percent | float | Current damage percent | 0.1.0.0
-| 0x1A | Shield Size | float | Current size of shield (range: [0, 60]) | 0.1.0.0
-| 0x1E | Last Attack Landed | uint8 | ID of last attack that hit enemy | 0.1.0.0
-| 0x1F | Current Combo Count | uint8 | The combo count as defined by the game | 0.1.0.0
-| 0x20 | Last Hit By | uint8 | The player that last hit this player | 0.1.0.0
-| 0x21 | Stocks Remaining | uint8 | Number of stocks remaining | 0.1.0.0
-| 0x22 | Action State Frame Counter | float | Number of frames action state has been active. Can have a fractional component for certain actions | 0.2.0.0
+| 0x0 | Command Byte | uint8 | (0x38) The command byte for the post-frame update event | 0.1.0
+| 0x1 | Frame Number | int32 | The number of the frame. Starts at -123. Frame 0 is when the timer starts counting down | 0.1.0
+| 0x5 | Player Index | uint8 | Between 0 and 3. Port is index + 1 | 0.1.0
+| 0x6 | Is Follower | bool | Value is 1 for Nana and 0 otherwise | 0.1.0
+| 0x7 | Internal Character ID | uint8 | Internal character ID. Can only change throughout game for Zelda/Sheik. Check on first frame to determine if Zelda started as Sheik | 0.1.0
+| 0x8 | Action State ID | uint16 | Indicates the state the character is in. Very useful for stats | 0.1.0
+| 0xA | X Position | float | X position of character | 0.1.0
+| 0xE | Y Position | float | Y position of character | 0.1.0
+| 0x12 | Facing Direction | float | -1 if facing left, +1 if facing right | 0.1.0
+| 0x16 | Percent | float | Current damage percent | 0.1.0
+| 0x1A | Shield Size | float | Current size of shield (range: [0, 60]) | 0.1.0
+| 0x1E | Last Attack Landed | uint8 | ID of last attack that hit enemy | 0.1.0
+| 0x1F | Current Combo Count | uint8 | The combo count as defined by the game | 0.1.0
+| 0x20 | Last Hit By | uint8 | The player that last hit this player | 0.1.0
+| 0x21 | Stocks Remaining | uint8 | Number of stocks remaining | 0.1.0
+| 0x22 | Action State Frame Counter | float | Number of frames action state has been active. Can have a fractional component for certain actions | 0.2.0
+| 0x26 | State Bit Flags 1 | 8 bits | Bits indicate state flags. Known bits: `0x10 = isReflectActive` | 2.0.0
+| 0x27 | State Bit Flags 2 | 8 bits | Bits indicate state flags. Known bits: `0x04 = HasIntangOrInvinc` `0x08 = isFastFalling` `0x20 = isHitlag` | 2.0.0
+| 0x28 | State Bit Flags 3 | 8 bits | Bits indicate state flags. Known bits: `0x80 = isShieldActive` | 2.0.0
+| 0x29 | State Bit Flags 4 | 8 bits | Bits indicate state flags. Known bits: `0x2 = isHitstun` `0x4 = owners detection hitbox touching shield bubble` `0x20 = Powershield Active Bool` | 2.0.0
+| 0x29 | State Bit Flags 5 | 8 bits | Bits indicate state flags. Known bits: `0x80 = isOffscreen` `0x40 = isDead` `0x10 = inSleep` `0x8 = isFollower` | 2.0.0
+| 0x2A | Misc AS (Hitstun remaining) | u32 | Can be used for different things. While isHitstun true, contains hitstun frames remaining | 2.0.0
+| 0x2E | Ground/Air State | bool | 0 if grounded, 1 is airborne | 2.0.0
+| 0x2F | Ground ID | u16 | ID of the ground character is standing on | 2.0.0
+| 0x31 | Jumps Remaining | uint8 | Number of jumps remaining | 2.0.0
+| 0x32 | L-Cancel Status | uint8 | 0 = none, 1 = successful, 2 = unsuccessful | 2.0.0
 
 ### Game End
 This event indicates the end of the game has occurred.
 
 | Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
-| 0x0 | Command Byte | uint8 | (0x39) The command byte for the game end event | 0.1.0.0
-| 0x1 | Game End Method | uint8 | 0 = inconclusive, 3 = conclusive | 0.1.0.0
+| 0x0 | Command Byte | uint8 | (0x39) The command byte for the game end event | 0.1.0
+| 0x1 | Game End Method | uint8 | 1 = TIME!, 2 = GAME!, 7 = No Contest | Changed 2.0.0
+| 0x2 | LRAS Initiator | int8 | Index of player that LRAS'd. -1 if not applicable | 2.0.0
 
 # The metadata element
 The metadata element contains any miscellaneous data relevant to the game but not directly provided by Melee. Unlike all the other data defined in this doc, which was basically stored as a binary stream, the data in the metadata element is pure UBJSON.
