@@ -141,7 +141,7 @@ This event will occur exactly once per frame per character (Ice Climbers are 2 c
 | 0x28 | State Bit Flags 3 | 8 bits | Bits indicate state flags. Known bits: `0x80 = isShieldActive` | 2.0.0
 | 0x29 | State Bit Flags 4 | 8 bits | Bits indicate state flags. Known bits: `0x2 = isHitstun` `0x4 = owners detection hitbox touching shield bubble` `0x20 = Powershield Active Bool` | 2.0.0
 | 0x2A | State Bit Flags 5 | 8 bits | Bits indicate state flags. Known bits: `0x80 = isOffscreen` `0x40 = isDead` `0x10 = inSleep` `0x8 = isFollower` | 2.0.0
-| 0x2B | Misc AS (Hitstun remaining) | u32 | Can be used for different things. While isHitstun true, contains hitstun frames remaining | 2.0.0
+| 0x2B | Misc AS (Hitstun remaining) | float | Can be used for different things. While isHitstun true, contains hitstun frames remaining | 2.0.0
 | 0x2F | Ground/Air State | bool | 0 if grounded, 1 is airborne | 2.0.0
 | 0x30 | Ground ID | u16 | ID of the ground character is standing on | 2.0.0
 | 0x32 | Jumps Remaining | uint8 | Number of jumps remaining | 2.0.0
