@@ -74,20 +74,43 @@ This is data that will be transferred as the game is starting. It includes all t
 | --- | --- | --- | --- | --- |
 | 0x0 | Command Byte | uint8 | (0x36) The command byte for the game start event | 0.1.0
 | 0x1 | Version | uint8[4] | 4 bytes describing the current extraction code version. `major.minor.build.unused` | 0.1.0
-| 0x5 | Game Info Block | uint8[312] | Full game info block that melee reads from to initialize a game | 0.1.0
-| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise | 0.1.0
-| 0x13 | Stage | uint16 | Stage ID | 0.1.0
-| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. | 0.1.0
-| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 3 = empty | 0.1.0
-| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with | 0.1.0
-| 0x68 + 0x24*i* | Character Color | uint8 | Color of the character | 0.1.0
-| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0
+| 0x5 | Game Info Block | uint8[312] | Full game info block that Melee reads from to initialize a game. For a breakdown of the bytes, see the table Game Info Block | 0.1.0
 | 0x13D | Random Seed | uint32 | The random seed before the game start | 0.1.0
 | 0x141 + 0x8*i* | Dashback Fix | uint32 | Controller fix dashback option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0
 | 0x145 + 0x8*i* | Shield Drop Fix | uint32 | Controller fix shield drop option (0=off, 1=UCF, 2=Dween). *i* is 0-3 depending on the character port. | 1.0.0
 | 0x161 + 0x10*i* | Nametag | uint16[8] | Nametags used by the players. *i* is 0-3 depending on the character port. | 1.3.0
 | 0x1A1 | PAL | bool | Value is 1 if PAL is enabled, 0 otherwise | 1.5.0
 | 0x1A2 | Frozen PS | bool | Value is 1 if frozen stadium is enabled, 0 otherwise | 2.0.0
+
+#### Game Info Block
+| Offset | Name | Type | Description | Added
+| --- | --- | --- | --- | --- |
+| 0x5 | Game Bitfield 1 | uint8 | Bits 1 and 2 describe the behavior of the timer. No timer = 0, counting down timer = 2, counting up timer = 3. Bits 3-5 when shifted twice to the right will describe the quantity of character places in the UI. Bits 6-8 when shifted five times to the right will describe the game mode. 0 = time, 1 = stock, 2 = coin, 3 = bonus | 0.1.0
+| 0x6 | Game Bitfield 2 | uint8 | Bit 1 indicates that Friendly Fire is on (0x01) | 0.1.0
+| 0x8 | Game Bitfield 3 | uint8 | Bit 2 indicates that the standard play HUD should be hidden during pause (0x02). Bit 3 indicates that the LRAStart UI should be shown during pause (0x04). Bit 4 indicates that pause is disabled (0x08). Bit 7 indicates that the analog stick should be shown on the pause UI (0x40) | 0.1.0
+| 0xD | Is Teams | bool | Value is 1 if teams game, 0 otherwise | 0.1.0
+| 0x10 | Item Spawn Behavior | int8 | Indicates how frequently items spawn. -1 = off, 0 = very low, 1 = low, 2 = medium, 3 = high, 4 = very high | 0.1.0
+| 0x11 | Self Destruct Score Value | int8 | Indicates how an SD should be interpreted for scoring. Can be -2, -1, or 0 if set by the game | 0.1.0
+| 0x13 | Stage | uint16 | Stage ID | 0.1.0
+| 0x15 | Game Timer | uint32 | The number of seconds for the timer. Will be specified in this field regardless of game mode | 0.1.0
+| 0x28 | Item Spawn Bitfield 1 | uint8 | Bits 4-8 are unknown. Pokéball = 0x04, Cloaking Device = 0x02, Metal Box = 0x01 | 0.1.0
+| 0x29 | Item Spawn Bitfield 2 | uint8 | Bunny Hood = 0x80, Screw Attack = 0x40, Warp Star = 0x20, Hammer = 0x10, Poison Mushroom = 0x08, Super Mushroom = 0x04, Fire Flower = 0x02, Fan = 0x01 | 0.1.0
+| 0x2A | Item Spawn Bitfield 3 | uint8 | Lip's Stick = 0x80, Star Rod = 0x40, Super Scope = 0x20, Flipper = 0x10, Motion Sensor Bomb = 0x08, Food = 0x04, Freezie = 0x02, Ray Gun = 0x01 | 0.1.0
+| 0x2B | Item Spawn Bitfield 4 | uint8 | Red Shell = 0x80, Green Shell = 0x40, Parasol = 0x20, Beam Sword = 0x10, Home Run Bat = 0x08, Starman = 0x04, Maxim Tomato = 0x02, Heart Container = 0x01 | 0.1.0
+| 0x2C | Item Spawn Bitfield 5 | uint8 | Mr. Saturn = 0x80, Bob-omb = 0x40, Barrel Cannon = 0x20, Party Ball = 0x10, Bits 5-8 are unknown | 0.1.0
+| 0x35 | Damage Ratio | float | Indicates the Damage Ratio | 0.1.0
+| 0x65 + 0x24*i* | External Character ID | uint8 | The player's character ID. *i* is 0-3 depending on the character port. Port 1 is *i* = 0, Port 2 is *i* = 1, and so on. There are 6 characters worth of data present in the block, but only 4 are supported by Slippi. | 0.1.0
+| 0x66 + 0x24*i* | Player Type | uint8 | 0 = human, 1 = CPU, 2 = demo, 3 = empty | 0.1.0
+| 0x67 + 0x24*i* | Stock Start Count | uint8 | Stocks this player starts with | 0.1.0
+| 0x68 + 0x24*i* | Costume Index | uint8 | Indicates which costume index the player used. Does not map to an actual color, e.g. blue Young Link and blue Falcon have different values | 0.1.0
+| 0x6C + 0x24*i* | Team Shade | uint8 | Indicates coloration changes for multiples of the same character on the same team. 0 = normal, 1 = light, 2 = dark | 0.1.0
+| 0x6D + 0x24*i* | Handicap | uint8 | The handicap set on the player. Will affect offense/defense ratios later in the player record | 0.1.0
+| 0x6E + 0x24*i* | Team ID | uint8 | Value only relevant if `is teams` is true. 0 = red, 1 = blue, 2 = green | 0.1.0
+| 0x71 + 0x24*i* | Player Bitfield | uint8 | Bit 8 indicates the player has rumble enabled (0x80). All other bits unknown | 0.1.0
+| 0x74 + 0x24*i* | CPU Level | uint8 | Indicates what the CPU level is. Still specified on human players | 0.1.0
+| 0x79 + 0x24*i* | Offense Ratio | float | Indicates a knockback multiplier when this player hits another | 0.1.0
+| 0x7D + 0x24*i* | Defense Ratio | float | Indicates a knockback multiplier when this player is hit | 0.1.0
+| 0x81 + 0x24*i* | Model Scale | float | Indicates a multiplier on the size scaling of the character's model | 0.1.0
 
 ### Pre-Frame Update
 This event will occur exactly once per frame per character (Ice Climbers are 2 characters). Contains information required to **reconstruct a replay**. Information is collected right before controller inputs are used to figure out the character's next action.
