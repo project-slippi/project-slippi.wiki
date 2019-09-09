@@ -83,6 +83,8 @@ This is data that will be transferred as the game is starting. It includes all t
 | 0x1A2 | Frozen PS | bool | Value is 1 if frozen stadium is enabled, 0 otherwise | 2.0.0
 
 #### Game Info Block
+Offsets are **indexed from the Game Start command byte** described above, they are not indexed from the start of the Game Info Block.
+
 | Offset | Name | Type | Description | Added
 | --- | --- | --- | --- | --- |
 | 0x5 | Game Bitfield 1 | uint8 | Bits 1 and 2 describe the behavior of the timer. No timer = 0, counting down timer = 2, counting up timer = 3. Bits 3-5 when shifted twice to the right will describe the quantity of character places in the UI. Bits 6-8 when shifted five times to the right will describe the game mode. 0 = time, 1 = stock, 2 = coin, 3 = bonus | 0.1.0
