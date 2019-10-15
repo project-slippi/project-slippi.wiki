@@ -15,7 +15,7 @@ There are a few things that will be required to setup console replays:
 
 **This guide will not cover setting up homebrew on your wii.** Please take a look at [Kadano’s guide](https://docs.google.com/document/d/1iaPI7Mb5fCzsLLLuEeQuR9-BeR8AOwvHyU-FM8GKmEs) for that.
 
-**This guide will not cover setting up mirroring with Slippi.** Please take a look at our [Mirroring guide](https://docs.google.com/document/d/1ezavBjqVGbVO8aqSa5EHfq7ZflrTCvezRYjOf51MOWg/edit) for that.
+**This guide will not cover setting up mirroring with Slippi.** Please take a look at our [Mirroring guide](https://github.com/project-slippi/project-slippi/wiki/Console-Mirroring-Guide) for that.
 
 If you have additional questions, join our [discord](https://discord.gg/pPfEaW5) and ask in #support-and-bugs
 
