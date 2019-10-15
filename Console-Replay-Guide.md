@@ -21,6 +21,7 @@ If you have additional questions, join our [discord](https://discord.gg/pPfEaW5)
 
 ---
 **<span style="text-decoration:underline;">Step 1 - Necessary Downloads</span>**
+
 Download Nintendont-Slippi from [https://slippi.gg/downloads](https://slippi.gg/downloads)
 
 ![alt_text](https://i.ibb.co/p6T5cn9/Screen-Shot-2019-09-11-at-5-35-44-PM.png "image_tooltip")
@@ -29,6 +30,7 @@ Download Nintendont-Slippi from [https://slippi.gg/downloads](https://slippi.gg/
 
 ---
 **<span style="text-decoration:underline;">Step 2 - Setting up your SD Card</span>**
+
 Extract the zip onto your SD card.
 
 ![alt_text](https://i.ibb.co/DM3rPRV/unnamed-1.png "image_tooltip")
@@ -44,6 +46,7 @@ _It should look something like this_
 
 ---
 **<span style="text-decoration:underline;">Step 3 - wiiconf Settings</span>**
+
 Launch Homebrew channel
 
 ![alt_text](https://i.ibb.co/xFH535J/unnamed-3.png "image_tooltip")
@@ -61,6 +64,7 @@ Back out to the homebrew channel
 
 ---
 **<span style="text-decoration:underline;">Step 4 - Nintendont</span>**
+
 Load Nintendont-Slippi
 
 ![alt_text](https://i.ibb.co/1rtt5v4/unnamed-8.png "image_tooltip")
@@ -77,6 +81,7 @@ Turn on Slippi File Write
 
 ---
 **<span style="text-decoration:underline;">Step 5 - Slippi Replays</span>**
+
 Boot Melee and replays will be written to your USB 🎉
 
 ![alt_text](https://i.ibb.co/wZk2SmB/unnamed-10.png "image_tooltip")
