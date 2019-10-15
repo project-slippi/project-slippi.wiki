@@ -23,7 +23,7 @@ There are a few things that will be required to setup console mirroring:
 
 * A Wiimote and Sensor Bar
 
-**This guide will not go over installing Nintendont-Slippi or setting up console replays**. Please read our [Console Replay](https://docs.google.com/document/d/1qBMbPiMjm_tDFzh8gizTk01O70TpQpqv41lL25d3ynI/edit?usp=sharing) guide to set that up.
+**This guide will not go over installing Nintendont-Slippi or setting up console replays**. Please read our [Console Replay](https://github.com/project-slippi/project-slippi/wiki/Console-Replay-Guide) guide to set that up.
 
 **This guide will not cover setting up homebrew on your wii.** Please take a look at [Kadano’s guide](https://docs.google.com/document/d/1iaPI7Mb5fCzsLLLuEeQuR9-BeR8AOwvHyU-FM8GKmEs) for that.
 
