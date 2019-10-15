@@ -33,6 +33,7 @@ If you have additional questions, join our [discord](https://discord.gg/pPfEaW5)
 
 ---
 **<span  style="text-decoration:underline;">Step 1 - Necessary Software</span>**
+
  Download the Slippi Desktop App from [https://slippi.gg/downloads](https://slippi.gg/downloads) and install it (or build it if on Linux)
 
 ![alt_text](https://i.ibb.co/WNXjZsY/Screen-Shot-2019-09-11-at-5-35-44-PM.png "image_tooltip")
@@ -45,6 +46,7 @@ _If your ISO comes up as Unknown please let us know on our Discord._
 
 ---
 **<span  style="text-decoration:underline;">Step 2 - Setting up the Wii</span>**
+
 Connect your Ethernet adapter to either USB port on your Wii and then plug an Ethernet cable into the adapter and your network.
 
 Navigate to the Internet Settings in the Wii Settings menu and setup a new Wired connection
@@ -81,6 +83,7 @@ Boot Melee and wait on the Character Select Screen
 
 ---
 **<span  style="text-decoration:underline;">Step 3 - Adding the Console Connection</span>**
+
 Open the Console Mirroring page on the Slippi Desktop App and wait for your console to be discovered
 
 ![alt_text](https://i.ibb.co/ZHpRLtP/unnamed-11.png "image_tooltip")
@@ -101,6 +104,7 @@ Once you have connected to the Wii, press the Mirror Button to start a Dolphin m
 
 ---
 **<span  style="text-decoration:underline;">Step 4 - Mirroring</span>**
+
 You can now start a game in Melee and the Dolphin will show a mirror of the console 🎉
 
 ![alt_text](https://i.ibb.co/6XvNGGY/unnamed-15.png "image_tooltip")
@@ -113,15 +117,19 @@ Please take a moment to consider the magnitude of the Slippi project, and consid
 ---
 **<span  style="text-decoration:underline;">Advanced Features</span>**
 
+
 **<span  style="text-decoration:underline;">Auto switcher</span>**
+
 The auto switcher is designed to be a simple way to setup hiding and showing the Dolphin source in OBS if you plan on using console capture to show the CSS, victory screen, and menus.
 
 It only works with OBS Studio, we cannot not provide it for SLOBS, XSplit, or vMix.
 
 **<span  style="text-decoration:underline;">Step 1</span>**
+
 Install the [OBS Websocket Plugin](https://github.com/Palakis/obs-websocket/releases)
 
 **<span  style="text-decoration:underline;">Step 2</span>**
+
 Open OBS and navigate to the Websocket Server Settings under the Tools Menu
 
 ![alt_text](https://i.ibb.co/fx9L6vf/unnamed-16.png "image_tooltip")
@@ -131,6 +139,7 @@ Enable the Websocket Server and optionally add a password for safety. I also sug
 ![alt_text](https://i.ibb.co/HnmyJ1M/unnamed-17.png "image_tooltip")
 
 **<span  style="text-decoration:underline;">Step 3</span>**
+
 Open the Console Connection page in the Slippi Desktop App and edit your Console Connection
 
 Open the advanced tab and put add in the necessary details
@@ -140,15 +149,18 @@ _Make sure that you put the IP AND Port using a colon between the two_
 _The OBS Source Name should match the source that is capturing Dolphin (case-sensitive)_
 
 **<span  style="text-decoration:underline;">Step 4</span>**
+
 Connect to your Wii while OBS is open and you should see a System Tray Alert
 
 Now the Dolphin source will be shown when a game is active and hidden when a game ends
 
 **<span  style="text-decoration:underline;">Relay</span>**
+
 Because each Wii can only be connected to by a single device, we provide a relay to share the Slippi data stream with other programs. This can be used to power stream overlays, in venue projectors, and more. Enabling the relay is as simple as toggling a switch in the Advanced settings of a Console Connection.
 
 ---
 **<span  style="text-decoration:underline;">F.A.Qs</span>**
+
 Q: Dolphin isn’t showing up in OBS when I use a Game Capture Source
 
 A: Make sure to run OBS as Admin
