@@ -1,7 +1,9 @@
 # Slippi Console Replay Guide
 By Nikki
+
 Markdown version by prospekt
-there is also a google docs version [here](https://docs.google.com/document/d/1qBMbPiMjm_tDFzh8gizTk01O70TpQpqv41lL25d3ynI/edit?usp=sharing)
+
+[Google docs version](https://docs.google.com/document/d/1qBMbPiMjm_tDFzh8gizTk01O70TpQpqv41lL25d3ynI/edit?usp=sharing)
 
 This guide will cover how to setup your Wii to record Slippi Replays.
 
